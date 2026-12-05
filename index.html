@@ -1,12 +1,2069 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Blue Ocean Attribute Extractor</title><style>body{font:16px system-ui;background:#eef4f8;color:#183047;max-width:1100px;margin:auto;padding:24px}section{background:white;padding:20px;border-radius:12px;margin:16px 0}textarea{width:100%;box-sizing:border-box;min-height:180px}button{background:#145b78;color:white;border:0;padding:12px;border-radius:6px;margin:5px;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}svg{width:100%;height:auto}small{color:#526577}pre{white-space:pre-wrap}input,select{padding:8px}details{margin-top:18px;border-top:1px solid #ddd;padding-top:12px}summary{cursor:pointer;color:#145b78}#choices label{padding:6px}#attrs input:not([type=checkbox]){max-width:35%}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blue Ocean Attribute Extractor</title><style>body{font:16px system-ui;background:#eef4f8;color:#183047;max-width:1100px;margin:auto;padding:24px}section{background:white;padding:20px;border-radius:12px;margin:16px 0}textarea{width:100%;box-sizing:border-box;min-height:180px}button{background:#145b78;color:white;border:0;padding:12px;border-radius:6px;margin:5px;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}svg{width:100%;height:auto}small{color:#526577}pre{white-space:pre-wrap}input,select{padding:8px}details{margin-top:18px;border-top:1px solid #ddd;padding-top:12px}summary{cursor:pointer;color:#145b78}#choices label{padding:6px}#attrs input:not([type=checkbox]){max-width:35%}
 :root{--navy:#102c46;--blue:#087eaa;--teal:#0d9488;--ink:#183047;--muted:#526577}*{box-sizing:border-box}body{max-width:1200px;padding:32px 24px 64px;background:radial-gradient(ellipse at top right,#c8eaf1 0,transparent 55%),linear-gradient(135deg,#e5edf7,#f1f8fa);min-height:100vh;line-height:1.55}body>h1{margin:0;padding:34px 32px 4px;background:linear-gradient(115deg,#102c46,#125b79 70%,#087e88);color:white;border-radius:20px 20px 0 0;font-size:clamp(26px,4vw,42px);letter-spacing:-1.3px;line-height:1.2}body>p{margin:0 0 26px;padding:10px 32px 32px;background:linear-gradient(115deg,#102c46,#125b79 70%,#087e88);color:#d9f4fa;border-radius:0 0 20px 20px;box-shadow:0 12px 30px #143c5522}section{padding:28px;border:1px solid #d6e3ec;border-radius:18px;box-shadow:0 8px 24px #163b5410;margin:22px 0;overflow-x:auto}h2{font-size:23px;letter-spacing:-.5px;margin:0 0 12px;color:var(--navy)}h3{font-size:16px;color:#36566e;margin-top:24px}label{font-weight:600}select,input:not([type=checkbox]),textarea{font:inherit;border:1px solid #b9cedc;border-radius:9px;background:#f8fbfd;color:var(--ink);padding:10px}select{margin-left:8px}input[type=checkbox]{accent-color:#087eaa;width:17px;height:17px;vertical-align:middle}#choices{display:flex;flex-wrap:wrap;gap:10px}#choices label{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;background:#edf6fa;border:1px solid #c9e1eb;border-radius:10px}button{font:600 14px system-ui;background:linear-gradient(110deg,#096c99,#087e88);padding:13px 19px;border-radius:9px;box-shadow:0 3px 8px #125b7820;transition:filter .15s,transform .15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #35b5d5;outline-offset:3px}#run{font-size:16px;margin-left:0;padding:16px 24px}#status{color:#36566e;background:#eaf5f8;border-left:4px solid #0d9488;padding:12px 16px;border-radius:6px}details{border-color:#d6e3ec;padding:16px 0 0}summary{font-weight:650}table{font-size:14px;margin:16px 0}th{background:#153e59;color:white}td,th{padding:12px;border-bottom:1px solid #dce7ee}tr:nth-child(even) td{background:#f0f6fa}pre{background:#edf4f8;border:1px solid #d6e3ec;padding:18px;border-radius:10px;overflow-wrap:anywhere}svg{background:white;border-radius:12px}#attrs>div{padding:8px 0;border-bottom:1px solid #e2ebf0}a{color:#08739e} @media(max-width:600px){body{padding:14px}section{padding:16px}body>h1,body>p{padding-left:20px;padding-right:20px}#choices{flex-direction:column}select{max-width:100%;margin-left:0}button{max-width:100%}} @media print{body{background:white;padding:0}section{box-shadow:none}button,details{display:none}}
-</style></head><body><h1>Blue Ocean Attribute Extractor</h1><p>Customer-language competitive analysis • Melaleuca</p><section><h2>Choose companies</h2><p>Household, health and wellness products</p><label>Focal company <select id=focal></select></label><h3>Competitors</h3><div id=choices></div><p id=status></p><button id=run>Extract attributes &amp; generate canvas</button><details><summary>Advanced: view or replace review data</summary><p>Preloaded evidence consists of 40 analyst paraphrases, not verified original quotations. For submission, replace with original customer text. One review per line: Company | review text | optional source URL.</p><button id=pilot>Restore pilot</button><button id=clear>Clear data</button><input type=file id=csv accept=.csv><textarea id=data></textarea><button id=apply>Apply edited data</button></details></section><section id=out hidden><h2>Extracted attributes</h2><p>Recurring one- and two-word phrases, ranked by distinct review frequency. Select meaningful phrases or merge related phrases using commas. Labels are editable; evidence is matched against the original phrases.</p><div id=attrs></div><button id=score>Generate canvas</button><div id=result></div><button id=copy>Copy report</button><button id=download>Download canvas SVG</button></section><script>const pilot=[{"review_id": "1-1", "company": "Melaleuca", "review_date": "2026-10-01", "stars": "1", "reviewer_country_if_visible": "CA", "review_paraphrase": "Shipping takes weeks; missing order and unanswered email. Website requires extra clicks. Detergent lasts months.", "source_url": "https://www.trustpilot.com/review/www.melaleuca.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "1-2", "company": "Melaleuca", "review_date": "2026-09-16", "stars": "2", "reviewer_country_if_visible": "US", "review_paraphrase": "Supplement did not improve vision; soap and detergent caused rash; dishwasher residue; likes some cleaners.", "source_url": "https://www.trustpilot.com/review/www.melaleuca.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "1-3", "company": "Melaleuca", "review_date": "2026-05-18", "stars": "3", "reviewer_country_if_visible": "", "review_paraphrase": "Monthly order and points quota required; unwanted items may be sent.", "source_url": "https://www.trustpilot.com/review/www.melaleuca.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "1-4", "company": "Melaleuca", "review_date": "2025-12-23", "stars": "3", "reviewer_country_if_visible": "", "review_paraphrase": "Liked drink mixes and snack bars.", "source_url": "https://www.trustpilot.com/review/www.melaleuca.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "1-5", "company": "Melaleuca", "review_date": "2026-04-11", "stars": "1", "reviewer_country_if_visible": "", "review_paraphrase": "Tried several products but would not voluntarily buy them again.", "source_url": "https://www.trustpilot.com/review/www.melaleuca.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-1", "company": "Amway", "review_date": "2026-11-16", "stars": "5", "reviewer_country_if_visible": "", "review_paraphrase": "Excellent products and professional representatives.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-2", "company": "Amway", "review_date": "2026-10-05", "stars": "5", "reviewer_country_if_visible": "US", "review_paraphrase": "Great products and customer service.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-3", "company": "Amway", "review_date": "2026-09-12", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Package never arrived; company did not accept responsibility.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-4", "company": "Amway", "review_date": "2026-07-20", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Products perceived as low quality and expensive compared with alternatives.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-5", "company": "Amway", "review_date": "2026-07-20", "stars": "5", "reviewer_country_if_visible": "US", "review_paraphrase": "Seller knowledgeable, punctual and offers useful advice.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-6", "company": "Amway", "review_date": "2026-06-03", "stars": "1", "reviewer_country_if_visible": "IT", "review_paraphrase": "Return refund delayed; conflicting support emails.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-7", "company": "Amway", "review_date": "2026-03-25", "stars": "5", "reviewer_country_if_visible": "US", "review_paraphrase": "Liked product and intends to buy again.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-8", "company": "Amway", "review_date": "2026-02-09", "stars": "5", "reviewer_country_if_visible": "US", "review_paraphrase": "Positive products and customer focus.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-9", "company": "Amway", "review_date": "2025-11-19", "stars": "1", "reviewer_country_if_visible": "AU", "review_paraphrase": "Other brands offer greater versatility and lower prices.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "2-10", "company": "Amway", "review_date": "2018-10-04", "stars": "5", "reviewer_country_if_visible": "", "review_paraphrase": "Excellent support and six-month guarantee; mixed representative experiences.", "source_url": "https://www.trustpilot.com/review/amway.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-1", "company": "Young Living", "review_date": "2026-11-11", "stars": "2", "reviewer_country_if_visible": "", "review_paraphrase": "Dishwashing products expensive and leave greasy residue; prefers oils.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-2", "company": "Young Living", "review_date": "2020-12-10", "stars": "4", "reviewer_country_if_visible": "", "review_paraphrase": "Likes fragrances and variety of packages.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-3", "company": "Young Living", "review_date": "2019-08-27", "stars": "5", "reviewer_country_if_visible": "", "review_paraphrase": "Products perceived as helpful; monthly bonus oils.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-4", "company": "Young Living", "review_date": "2026-09-29", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Advertised price differed from telephone quote; item then unavailable.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-5", "company": "Young Living", "review_date": "2026-07-23", "stars": "5", "reviewer_country_if_visible": "PA", "review_paraphrase": "Longtime user praises products, order customization, gifts and rewards; earns registration income.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-6", "company": "Young Living", "review_date": "2026-06-15", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Loyalty pricing subscription unclear; unexpected recurring charge.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-7", "company": "Young Living", "review_date": "2026-05-27", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Unintended subscription, repeated charges and difficult refund process.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "3-8", "company": "Young Living", "review_date": "2026-05-14", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Paid shipping takes up to two weeks.", "source_url": "https://www.trustpilot.com/review/youngliving.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-1", "company": "Grove Collaborative", "review_date": "2026-11-13", "stars": "1", "reviewer_country_if_visible": "", "review_paraphrase": "Wanted to avoid Amazon but order shipped through Amazon.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-2", "company": "Grove Collaborative", "review_date": "2026-09-11", "stars": "1", "reviewer_country_if_visible": "", "review_paraphrase": "Disappointed by Amazon shipping given environmental positioning.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-3", "company": "Grove Collaborative", "review_date": "2024-11-09", "stars": "1", "reviewer_country_if_visible": "", "review_paraphrase": "Previously liked soap and paper products; quality declined.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-4", "company": "Grove Collaborative", "review_date": "2021-07-06", "stars": "5", "reviewer_country_if_visible": "", "review_paraphrase": "VIP free shipping; likes soap dispensers.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-5", "company": "Grove Collaborative", "review_date": "2026-08-18", "stars": "3", "reviewer_country_if_visible": "US", "review_paraphrase": "Good website but poor courier service.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-6", "company": "Grove Collaborative", "review_date": "2026-07-29", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Website lacks mailing address and phone number.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-7", "company": "Grove Collaborative", "review_date": "2026-07-09", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Amazon shipping conflicts with sustainability expectations; no carrier choice.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-8", "company": "Grove Collaborative", "review_date": "2026-06-19", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Liked refill packaging and quality; canceled after Amazon shipping partnership.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "4-9", "company": "Grove Collaborative", "review_date": "2026-06-12", "stars": "2", "reviewer_country_if_visible": "US", "review_paraphrase": "Amazon delivery undermined reason for ordering directly; cheaper alternative available.", "source_url": "https://www.trustpilot.com/review/grove.co", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-1", "company": "The Honest Company", "review_date": "2026-11-19", "stars": "1", "reviewer_country_if_visible": "", "review_paraphrase": "Diapers disintegrated overnight; premium price perceived as unjustified.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-2", "company": "The Honest Company", "review_date": "2026-07-09", "stars": "1", "reviewer_country_if_visible": "", "review_paraphrase": "Diaper fastening defects; unsatisfactory customer service.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-3", "company": "The Honest Company", "review_date": "2026-01-05", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Order missing despite delivery status; support did not resolve.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-4", "company": "The Honest Company", "review_date": "2025-11-26", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Unable to remove payment details or cancel subscription online; help redirects to account.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-5", "company": "The Honest Company", "review_date": "2025-08-27", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Poor quality and unhelpful customer service.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-6", "company": "The Honest Company", "review_date": "2025-07-10", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Late delivery, slow replies, canceled out-of-stock items and defective clothing.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-7", "company": "The Honest Company", "review_date": "2025-06-09", "stars": "1", "reviewer_country_if_visible": "US", "review_paraphrase": "Package sent to old address after change; support offered no rerouting or refund.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}, {"review_id": "5-8", "company": "The Honest Company", "review_date": "2021-08-24", "stars": "2", "reviewer_country_if_visible": "", "review_paraphrase": "Package never arrived despite tracking; unhappy with service.", "source_url": "https://www.trustpilot.com/review/honest.com", "text_type": "analyst paraphrase; not verbatim"}];const $=id=>document.getElementById(id);let reviews=[],terms=[],report='',chart='';const stop=new Set('the a an and or to of in for is it was were are be been with on at by as from that this they their them i my me we our you your he she his her not no very so but have has had do did does can could would should will just also more than then when after before again about into some all one two up out if what which who how'.split(' '));const tokens=s=>s.toLowerCase().match(/[a-z]+/g)||[];const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let isPilot=true;
-function parse(){return $('data').value.split(/\n/).map(l=>l.split(' | ')).filter(a=>a.length>=2&&a[0].trim()&&a[1].trim()).map(a=>({company:a[0].trim(),text:a[1].trim(),url:a[2]||''}))}
-function choices(){let all=parse(), names=[...new Set(all.map(r=>r.company))];let old=$('focal').value;$('focal').innerHTML=names.map(c=>`<option>${esc(c)}</option>`).join('');if(names.includes(old))$('focal').value=old;renderChoices();}
-function renderChoices(){let all=parse(), names=[...new Set(all.map(r=>r.company))];$('choices').innerHTML=names.filter(c=>c!==$('focal').value).map((c,i)=>`<label style="display:block"><input type=checkbox value="${esc(c)}" ${i<4?'checked':''}> ${esc(c)} (${all.filter(r=>r.company===c).length} reviews)</label>`).join('');$('status').textContent=(isPilot?'Pilot paraphrases — not submission-ready. ':'User-supplied evidence — not independently verified. ')+all.length+' records available.';}
-$('focal').onchange=renderChoices;
-function load(){ $('data').value=pilot.map(r=>[r.company,r.review_paraphrase,r.source_url].join(' | ')).join('\n');isPilot=true;choices();$('out').hidden=true; }$('pilot').onclick=load;$('clear').onclick=()=>{$('data').value='';choices();$('out').hidden=true};$('apply').onclick=()=>{isPilot=false;choices();$('out').hidden=true};
-$('csv').onchange=async()=>{let f=$('csv').files[0];if(!f)return;let rows=[],row=[],v='',q=false;for(let c of (await f.text())+'\n'){if(c==='"'){q=!q;}else if(c===','&&!q){row.push(v);v='';}else if(c==='\n'&&!q){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v='';}else v+=c;}let h=rows.shift().map(x=>x.trim().toLowerCase()),ci=h.indexOf('company'),ti=h.findIndex(x=>['review_text','text','review_paraphrase','review_excerpt'].includes(x)),ui=h.findIndex(x=>['source_url','url'].includes(x));if(ci<0||ti<0){alert('CSV requires company and review_text columns.');return;}$('data').value=rows.filter(r=>r[ci]&&r[ti]).map(r=>[r[ci],r[ti].replace(/\s+/g,' '),r[ui]||''].join(' | ')).join('\n');$('apply').click();};
-load();
-$('run').onclick=()=>{let selected=[$('focal').value,...[...$('choices').querySelectorAll('input:checked')].map(x=>x.value)];if(selected.length<4||selected.length>5){alert('Choose a focal company and three or four competitors.');return;}reviews=parse().filter(r=>selected.includes(r.company));
-let counts={};for(const r of reviews){let t=tokens(r.text),set=new Set();t.forEach((w,i)=>{if(w.length>2&&!stop.has(w)&&!pos.has(w)&&!neg.has(w)&&!['amazon','customer','liked','products'].includes(w)){set.add(w);if(t[i+1]&&!stop.has(t[i+1]))set.add(w+' '+t[i+1])}});for(const w of set)counts[w]=(counts[w]||0)+1}terms=Object.entries(counts).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).slice(0,35);$('attrs').innerHTML=terms.map(([w,n],i)=>`<div><input type=checkbox ${i<10?'checked':''}><input value="${esc(w)}" aria-label="Attribute label"><input value="${esc(w)}" aria-label="Matching phrases"> <small>${n} reviews</small></div>`).join('');$('out').hidden=false;$('result').innerHTML='';$('score').click()};const pos=new Set('good great excellent love liked likes helpful easy fast quick effective happy satisfied recommend affordable best better wonderful reliable amazing'.split(' ')),neg=new Set('bad poor terrible awful expensive difficult hard slow delayed missing damaged faulty frustrating disappointed worst unwanted misleading failed useless overpriced rude declined unsatisfactory unhelpful unhappy defects defective residue disintegrated conflicting canceled cancelled unanswered unable unjustified'.split(' '));function sentiment(s){let t=tokens(s),v=0;if(/takes (up to )?(two |several )?weeks|did not resolve|never arrived|low quality|no refund|not worth/i.test(s))v-=2;t.forEach((w,i)=>{let k=pos.has(w)?1:neg.has(w)?-1:0;if(t.slice(Math.max(0,i-3),i).some(x=>['not','never','no'].includes(x)))k=-k;v+=k});return Math.sign(v)}function matches(s,p){return (' '+tokens(s).join(' ')+' ').includes(' '+tokens(p).join(' ')+' ')}$('score').onclick=()=>{let a=[...$('attrs').children].filter(d=>d.children[0].checked).map(d=>({name:d.children[1].value,phrases:d.children[2].value.split(',').map(s=>s.trim()).filter(Boolean)})),cs=[...new Set(reviews.map(r=>r.company))];if(a.length<7||cs.length<4){alert('Select at least seven attributes and enter at least four companies.');return}let evidence=[],matrix=a.map(x=>cs.map(c=>{let p=0,n=0,u=0;for(let r of reviews.filter(r=>r.company===c)){let ss=r.text.split(/[.!?;]+/).filter(s=>x.phrases.some(q=>matches(s,q)));if(!ss.length)continue;let v=Math.sign(ss.reduce((sum,s)=>sum+sentiment(s),0));if(v>0)p++;else if(v<0)n++;else u++;evidence.push(`${x.name} | ${c} | ${v>0?'positive':v<0?'negative':'neutral'} | ${ss.join('; ')} | ${r.url}`)}let t=p+n+u;return {p,n,u,t,s:t?3+2*(p-n)/t:null}}));let lines=['BLUE OCEAN ATTRIBUTE EXTRACTOR','Evidence status: '+(isPilot?'Pilot paraphrases; not original customer language':'User-supplied text; provenance not independently verified'),'Method: recurring phrases; editable grouping; one sentiment vote per review per attribute; score = 3 + 2(P-N)/(P+N+U). Lexicon sentiment with simple negation; no mention = unavailable. Minimum 3 mentions per company for gap screening.','Sample: '+cs.map(c=>c+': '+reviews.filter(r=>r.company===c).length).join(', '),'Attribute | '+cs.join(' | ')];let gaps=[],same=[];matrix.forEach((r,i)=>{lines.push(a[i].name+' | '+r.map(v=>v.s===null?'N/A':v.s.toFixed(2)+` (P${v.p}/N${v.n}/U${v.u})`).join(' | '));if(r.every(v=>v.t>=3)){if(r.every(v=>v.s<3))gaps.push(a[i].name);if(Math.max(...r.map(v=>v.s))-Math.min(...r.map(v=>v.s))<=.5)same.push(a[i].name)}});lines.push('Potential gaps: '+(gaps.join(', ')||'None supported'),'Similar performance: '+(same.join(', ')||'None supported'),'Recommendation: '+(gaps.length?'Investigate customer demand and feasibility of improving '+gaps.join(', ')+'.':'Collect more evidence before recommending a differentiation investment.'),'Limitations: self-selected reviews, product mix, lexicon errors, small samples; sentiment is not objective product performance.','EVIDENCE',...evidence);report=lines.join('\n');let colors=['#176d91','#bd5434','#258052','#8253a5','#b68a16'],w=950,h=440,x=i=>70+i*820/(a.length-1),y=s=>320-(s-1)*65;chart=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="white"/>`;for(let j=1;j<=5;j++)chart+=`<path d="M60 ${y(j)} H900" stroke="#ddd"/><text x="30" y="${y(j)+5}">${j}</text>`;a.forEach((v,i)=>chart+=`<text font-size="11" transform="translate(${x(i)},335) rotate(40)">${esc(v.name)}</text>`);cs.forEach((c,j)=>{let col=colors[j%5];matrix.forEach((r,i)=>{let v=r[j];if(v.s===null)return;if(i&&matrix[i-1][j].s!==null)chart+=`<path d="M${x(i-1)} ${y(matrix[i-1][j].s)} L${x(i)} ${y(v.s)}" stroke="${col}" stroke-width="2"/>`;chart+=`<circle cx="${x(i)}" cy="${y(v.s)}" r="4" fill="${col}"/>`});chart+=`<text x="${15+j*180}" y="25" fill="${col}" font-size="12">${esc(c)}</text>`});chart+='</svg>';$('result').innerHTML='<h2>Strategy Canvas</h2>'+chart+'<h2>Report</h2><pre>'+esc(report)+'</pre>'};$('copy').onclick=()=>navigator.clipboard.writeText(report);$('download').onclick=()=>{if(!chart)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([chart],{type:'image/svg+xml'}));a.download='strategy-canvas.svg';a.click()};</script></body></html>
+
+[hidden]{display:none!important} .intro{color:#526577;max-width:85ch}.muted{color:#526577}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}.kpi{border:1px solid #d6e3ec;background:#f0f8fb;border-radius:12px;padding:16px}.kpi strong{display:block;font-size:26px;color:#125b79}.pill{display:inline-block;border-radius:20px;background:#d8f1ee;color:#12645d;padding:4px 11px;font-size:12px;font-weight:700}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td small{display:block;font-size:11px;white-space:nowrap}th:first-child,td:first-child{min-width:145px}textarea{min-height:140px} .secondary{background:#496477} .warning{background:#fff4de;padding:12px 16px;border-left:4px solid #bb8125;border-radius:6px}.callout{background:#e9f6f5;padding:16px;border-radius:12px;border-left:4px solid #0d9488}.actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.evidence{max-height:500px;overflow:auto}.evidence td{vertical-align:top}.evidence th{position:sticky;top:0}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.legend span:before{content:"";display:inline-block;width:13px;height:4px;margin:0 5px 3px 0;background:var(--c)}#report{font:14px/1.6 system-ui;white-space:pre-wrap}#chart svg{min-width:740px}.section-label{color:#087e88;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;font-size:12px}button:disabled{opacity:.5;cursor:not-allowed}@media print{#setup,#advanced,.actions,#evidenceSection{display:none!important}#out{display:block!important}#chart svg{min-width:0}section{overflow:visible}table{font-size:10px}#report{font-size:11px}} </style></head><body><h1>Blue Ocean Attribute Extractor</h1><p>Customer-language competitive analysis • Strategy Canvas &amp; market opportunities</p>
+<section id="setup"><span class="section-label">01 / Market selection</span><h2>Choose companies</h2><p class="intro">Compare a focal company against competitors in household, health and wellness. The included research is ready to analyze; no accounts, API keys or review links are required as inputs.</p><label for="focal">Focal company</label> <select id="focal"></select><h3>Competitors</h3><div id="choices"></div><p id="status" aria-live="polite"></p><button id="run">Extract attributes &amp; generate canvas</button><details id="advanced"><summary>Advanced: inspect, import or replace evidence</summary><p>Included data is a curated snapshot of publicly posted reviews, with short original-language cues, context summaries and analyst-coded aspect sentiment. It is not a live review feed. To add your own evidence, paste one aspect observation per line using the format below; multiple aspects of the same review can share its ID. The tool derives attributes and scores from these rows. Do not enter full reviews you lack permission to reproduce.</p><p><small>Company | Unique review ID | Date | Attribute label | Customer phrase | Sentiment (+1, 0, -1) | Context | Source URL</small></p><textarea id="data" aria-label="Evidence rows" placeholder="Company | R1 | 2025-04-01 | Delivery | customer phrase | -1 | context | https://example.com/review"></textarea><div class="actions"><button id="viewData" class="secondary">View included evidence</button><button id="apply">Replace with pasted evidence</button><button id="restore" class="secondary">Restore included research</button><button id="csv" class="secondary">Download evidence CSV</button></div><p id="importStatus" aria-live="polite"></p></details></section>
+<section id="out" hidden><span class="section-label">02 / Extracted insights</span><h2>Strategy canvas</h2><div id="kpis" class="kpis"></div><div id="summary"></div><p class="muted">Sentiment score: 1 = negative, 3 = neutral/mixed, 5 = positive. Missing evidence is not zero. A dotted or missing line indicates thin or unavailable evidence.</p><div id="legend" class="legend"></div><div id="chart" class="scroll"></div><div class="actions"><button id="download">Download canvas (SVG)</button><button id="png" class="secondary">Download canvas (PNG)</button></div><h2>Score table</h2><div id="scores" class="scroll"></div><details><summary>How attributes and scores are calculated</summary><div id="method"></div></details></section>
+<section id="evidenceSection" hidden><span class="section-label">03 / Evidence</span><h2>What customers actually mentioned</h2><p class="intro">Themes emerge from recurring review observations. Each row shows a brief customer-language cue, the analyst's context summary, the coded sentiment and its source. The same review can discuss several attributes.</p><label for="filter">Filter attribute</label> <select id="filter"></select><div id="evidence" class="scroll evidence"></div></section>
+<section id="reportSection" hidden><span class="section-label">04 / Submission output</span><h2>Copy-ready analysis report</h2><p>Copy the report into your assignment and insert the downloaded chart. It includes score counts and representative evidence for each attribute; the complete evidence is available above and as a CSV.</p><div class="actions"><button id="copy">Copy report</button><button id="saveReport" class="secondary">Download report (.txt)</button><span id="copyStatus" role="status"></span></div><pre id="report"></pre></section><script>const BUILTIN = [
+  {
+    "key": "0-1",
+    "id": 30,
+    "date": "November 28, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "order something",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "budget",
+        "v": -1
+      },
+      {
+        "theme": "Transparency",
+        "phrase": "terms and conditions",
+        "v": -1
+      }
+    ],
+    "note": "Unexpected repeat shipment despite stated budget and uninformed enrollment.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com",
+    "ref": "TP-0-1-30"
+  },
+  {
+    "key": "0-1",
+    "id": 33,
+    "date": "November 11, 2026",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Price & value",
+        "phrase": "expensive",
+        "v": -1
+      },
+      {
+        "theme": "Rewards",
+        "phrase": "reward points",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "good",
+        "v": 1
+      },
+      {
+        "theme": "Delivery",
+        "phrase": "shipping",
+        "v": -1
+      }
+    ],
+    "note": "High costs and confusing reward shipping fees, but several useful products.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com",
+    "ref": "TP-0-1-33"
+  },
+  {
+    "key": "0-1",
+    "id": 36,
+    "date": "November 9, 2026",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "35 points",
+        "v": -1
+      },
+      {
+        "theme": "Packaging & sustainability",
+        "phrase": "plastic",
+        "v": -1
+      },
+      {
+        "theme": "Ingredient confidence",
+        "phrase": "ingredients",
+        "v": -1
+      },
+      {
+        "theme": "Transparency",
+        "phrase": "reviews",
+        "v": -1
+      }
+    ],
+    "note": "Questions ingredient quality, review access and plastic; dislikes monthly quota.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com",
+    "ref": "TP-0-1-36"
+  },
+  {
+    "key": "0-1",
+    "id": 38,
+    "date": "October 12, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "signature line",
+        "v": -1
+      }
+    ],
+    "note": "Objects to signature requirement for ending membership.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com",
+    "ref": "TP-0-1-38"
+  },
+  {
+    "key": "0-1",
+    "id": 40,
+    "date": "October 1, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "cancel",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "label",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "like",
+        "v": 1
+      }
+    ],
+    "note": "Likes some items; cancellation and return label problems.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com",
+    "ref": "TP-0-1-40"
+  },
+  {
+    "key": "0-1",
+    "id": 42,
+    "date": "September 25, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "weeks",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "responded",
+        "v": -1
+      },
+      {
+        "theme": "Website usability",
+        "phrase": "clicks",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "lasts",
+        "v": 1
+      }
+    ],
+    "note": "Slow and missing shipment, unanswered inquiry, cumbersome site, long-lasting detergent.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com",
+    "ref": "TP-0-1-42"
+  },
+  {
+    "key": "0-2",
+    "id": 32,
+    "date": "June 7, 2026",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "work well",
+        "v": 1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "save money",
+        "v": 1
+      }
+    ],
+    "note": "Praises effectiveness and savings.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-32"
+  },
+  {
+    "key": "0-2",
+    "id": 36,
+    "date": "June 3, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "missing items",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "question",
+        "v": 1
+      },
+      {
+        "theme": "Packaging & sustainability",
+        "phrase": "waste",
+        "v": -1
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "cancel",
+        "v": -1
+      }
+    ],
+    "note": "Missing goods replaced, but packaging and representative relationship disappoint.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-36"
+  },
+  {
+    "key": "0-2",
+    "id": 38,
+    "date": "June 2, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "order",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "value",
+        "v": -1
+      },
+      {
+        "theme": "Transparency",
+        "phrase": "informed",
+        "v": -1
+      }
+    ],
+    "note": "Unwanted recurring shipment, inadequate price disclosure.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-38"
+  },
+  {
+    "key": "0-2",
+    "id": 41,
+    "date": "February 21, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "ignored",
+        "v": -1
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "order",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "products",
+        "v": 1
+      }
+    ],
+    "note": "Help requests ignored; compulsory order; likes a few items.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-41"
+  },
+  {
+    "key": "0-2",
+    "id": 42,
+    "date": "May 18, 2026",
+    "stars": 3,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "quota",
+        "v": -1
+      }
+    ],
+    "note": "Monthly minimum makes purchasing inconvenient.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-42"
+  },
+  {
+    "key": "0-2",
+    "id": 55,
+    "date": "May 12, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "stains",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "expensive",
+        "v": -1
+      }
+    ],
+    "note": "Detergent stained clothes and cost too much.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-55"
+  },
+  {
+    "key": "0-2",
+    "id": 61,
+    "date": "April 27, 2026",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Ingredient confidence",
+        "phrase": "non-toxic",
+        "v": 1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "concentrated",
+        "v": 1
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "pause",
+        "v": 1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "costly",
+        "v": 0
+      }
+    ],
+    "note": "Likes concentrated cleaners and ingredient profile; reports easy pause; acknowledges cost.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-61"
+  },
+  {
+    "key": "0-2",
+    "id": 65,
+    "date": "April 21, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "charged",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "fraction",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "overrated",
+        "v": -1
+      }
+    ],
+    "note": "Recurring billing, lower-cost alternatives, unimpressive merchandise.",
+    "company": "Melaleuca",
+    "url": "https://www.trustpilot.com/review/www.melaleuca.com?page=2",
+    "ref": "TP-0-2-65"
+  },
+  {
+    "key": "1-1",
+    "id": 30,
+    "date": "November 9, 2026",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "amazing",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "professional",
+        "v": 1
+      }
+    ],
+    "note": "Praises products and professional representatives.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-30"
+  },
+  {
+    "key": "1-1",
+    "id": 36,
+    "date": "October 4, 2026",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "great products",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "customer service",
+        "v": 1
+      }
+    ],
+    "note": "Satisfied with product and service.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-36"
+  },
+  {
+    "key": "1-1",
+    "id": 39,
+    "date": "September 12, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "never received",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "responsibility",
+        "v": -1
+      }
+    ],
+    "note": "Package missing; company reportedly declined responsibility.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-39"
+  },
+  {
+    "key": "1-1",
+    "id": 42,
+    "date": "July 19, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Price & value",
+        "phrase": "expansive",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "cheap",
+        "v": -1
+      },
+      {
+        "theme": "Ingredient confidence",
+        "phrase": "safer options",
+        "v": -1
+      }
+    ],
+    "note": "Perceives poor quality, higher price and preferable ingredients elsewhere.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-42"
+  },
+  {
+    "key": "1-1",
+    "id": 45,
+    "date": "July 14, 2026",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "tips",
+        "v": 1
+      }
+    ],
+    "note": "Seller offers useful advice.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-45"
+  },
+  {
+    "key": "1-1",
+    "id": 48,
+    "date": "June 3, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Returns & refunds",
+        "phrase": "return",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "emails",
+        "v": -1
+      }
+    ],
+    "note": "Refund delayed and support emails conflict.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-48"
+  },
+  {
+    "key": "1-1",
+    "id": 51,
+    "date": "March 24, 2026",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "product",
+        "v": 1
+      }
+    ],
+    "note": "Satisfied and intends to repurchase.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-51"
+  },
+  {
+    "key": "1-1",
+    "id": 53,
+    "date": "February 8, 2025",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "products",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "customer-focused",
+        "v": 1
+      }
+    ],
+    "note": "Praises products and customer orientation.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-53"
+  },
+  {
+    "key": "1-1",
+    "id": 55,
+    "date": "June 19, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Price & value",
+        "phrase": "price",
+        "v": -1
+      },
+      {
+        "theme": "Product selection",
+        "phrase": "versatile",
+        "v": -1
+      }
+    ],
+    "note": "Other companies lower-priced with more varied goods.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-55"
+  },
+  {
+    "key": "1-1",
+    "id": 60,
+    "date": "April 20, 2024",
+    "stars": 4,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "dissolved",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "service",
+        "v": -1
+      }
+    ],
+    "note": "Detergent no longer dissolves well; disappointed with assistance.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-60"
+  },
+  {
+    "key": "1-1",
+    "id": 62,
+    "date": "October 1, 2023",
+    "stars": 4,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "felt",
+        "v": 1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "benefits",
+        "v": 1
+      }
+    ],
+    "note": "No purchasing pressure experienced; reports benefits.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com",
+    "ref": "TP-1-1-62"
+  },
+  {
+    "key": "1-2",
+    "id": 36,
+    "date": "May 4, 2020",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product selection",
+        "phrase": "all the items",
+        "v": 1
+      }
+    ],
+    "note": "Items accessible.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com?page=2",
+    "ref": "TP-1-2-36"
+  },
+  {
+    "key": "1-2",
+    "id": 38,
+    "date": "March 4, 2020",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "excellent",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "never had an issue",
+        "v": 1
+      }
+    ],
+    "note": "Daily-use customer-partner praises products and service.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com?page=2",
+    "ref": "TP-1-2-38"
+  },
+  {
+    "key": "1-2",
+    "id": 40,
+    "date": "January 31, 2020",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "hype",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "reps",
+        "v": -1
+      }
+    ],
+    "note": "Products underwhelming; representatives disappointing.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com?page=2",
+    "ref": "TP-1-2-40"
+  },
+  {
+    "key": "1-2",
+    "id": 43,
+    "date": "July 1, 2019",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "good quality",
+        "v": 1
+      }
+    ],
+    "note": "Satisfied with product quality.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com?page=2",
+    "ref": "TP-1-2-43"
+  },
+  {
+    "key": "1-2",
+    "id": 48,
+    "date": "January 19, 2019",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Price & value",
+        "phrase": "overprice",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "standard quality",
+        "v": -1
+      }
+    ],
+    "note": "Prices high for ordinary quality.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com?page=2",
+    "ref": "TP-1-2-48"
+  },
+  {
+    "key": "1-2",
+    "id": 51,
+    "date": "October 4, 2018",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "support",
+        "v": 1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "guarantee",
+        "v": 1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "great products",
+        "v": 1
+      }
+    ],
+    "note": "Praises support, guarantee and products.",
+    "company": "Amway",
+    "url": "https://www.trustpilot.com/review/amway.com?page=2",
+    "ref": "TP-1-2-51"
+  },
+  {
+    "key": "2-1",
+    "id": 30,
+    "date": "October 24, 2026",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "grease",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "expensive",
+        "v": -1
+      }
+    ],
+    "note": "Dishwashing leaves residue; cost too high.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-30"
+  },
+  {
+    "key": "2-1",
+    "id": 32,
+    "date": "September 28, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "foul smelling",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "expensive",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "replacement",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "customer service",
+        "v": -1
+      }
+    ],
+    "note": "Unpleasant scents, high price, no replacement offered.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-32"
+  },
+  {
+    "key": "2-1",
+    "id": 34,
+    "date": "October 13, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "build quality",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "overpriced",
+        "v": -1
+      }
+    ],
+    "note": "Diffuser difficult to use and cheaply made.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-34"
+  },
+  {
+    "key": "2-1",
+    "id": 37,
+    "date": "September 16, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "product",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "communication",
+        "v": -1
+      }
+    ],
+    "note": "Defective item; repeated emails unanswered.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-37"
+  },
+  {
+    "key": "2-1",
+    "id": 39,
+    "date": "September 27, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Price & value",
+        "phrase": "39.95",
+        "v": -1
+      },
+      {
+        "theme": "Transparency",
+        "phrase": "website",
+        "v": -1
+      }
+    ],
+    "note": "Online and telephone price quotes differed.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-39"
+  },
+  {
+    "key": "2-1",
+    "id": 44,
+    "date": "June 30, 2026",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "solution",
+        "v": 1
+      },
+      {
+        "theme": "Rewards",
+        "phrase": "points",
+        "v": 1
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "order",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "education",
+        "v": 1
+      }
+    ],
+    "note": "Long-term customer/distributor praises results, rewards, ordering and advice.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-44"
+  },
+  {
+    "key": "2-1",
+    "id": 46,
+    "date": "June 13, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "service",
+        "v": -1
+      },
+      {
+        "theme": "Transparency",
+        "phrase": "obvious",
+        "v": -1
+      }
+    ],
+    "note": "Unclear loyalty-price enrollment creates automatic shipment.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-46"
+  },
+  {
+    "key": "2-1",
+    "id": 48,
+    "date": "February 2, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "monthly",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "refund",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "frustrating",
+        "v": -1
+      }
+    ],
+    "note": "Unexpected repeat gift order, difficult refund and support.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-48"
+  },
+  {
+    "key": "2-1",
+    "id": 50,
+    "date": "May 14, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "weeks",
+        "v": -1
+      }
+    ],
+    "note": "Paid shipping takes too long.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com",
+    "ref": "TP-2-1-50"
+  },
+  {
+    "key": "2-2",
+    "id": 30,
+    "date": "August 12, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "broken",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "warranty",
+        "v": -1
+      }
+    ],
+    "note": "Gifted diffuser broke; warranty denied without membership.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-30"
+  },
+  {
+    "key": "2-2",
+    "id": 33,
+    "date": "July 30, 2025",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "above average",
+        "v": 1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "overcharged",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "improve",
+        "v": -1
+      }
+    ],
+    "note": "Oil quality praised, cost and assistance criticized.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-33"
+  },
+  {
+    "key": "2-2",
+    "id": 36,
+    "date": "June 30, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "delivery issues",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "unhelpful",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "ok quality",
+        "v": 0
+      }
+    ],
+    "note": "Delivery address errors and missing order; support unhelpful.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-36"
+  },
+  {
+    "key": "2-2",
+    "id": 38,
+    "date": "May 19, 2024",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Rewards",
+        "phrase": "points",
+        "v": -1
+      },
+      {
+        "theme": "Product selection",
+        "phrase": "stock",
+        "v": -1
+      }
+    ],
+    "note": "Lost earned rewards after ordering pause; item unavailable.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-38"
+  },
+  {
+    "key": "2-2",
+    "id": 40,
+    "date": "May 5, 2025",
+    "stars": 3,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "products",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "non-existent",
+        "v": -1
+      }
+    ],
+    "note": "Likes products but support increasingly ineffective.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-40"
+  },
+  {
+    "key": "2-2",
+    "id": 42,
+    "date": "February 11, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "skip",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "refund",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "manager",
+        "v": -1
+      }
+    ],
+    "note": "Skip request failed; refund slow; manager unavailable.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-42"
+  },
+  {
+    "key": "2-2",
+    "id": 47,
+    "date": "January 8, 2025",
+    "stars": 3,
+    "aspects": [
+      {
+        "theme": "Returns & refunds",
+        "phrase": "refund",
+        "v": 0
+      },
+      {
+        "theme": "Delivery",
+        "phrase": "parcel",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "defective",
+        "v": -1
+      }
+    ],
+    "note": "Defective label; lost return; refund eventually received.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-47"
+  },
+  {
+    "key": "2-2",
+    "id": 49,
+    "date": "November 21, 2024",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Website usability",
+        "phrase": "slow",
+        "v": -1
+      }
+    ],
+    "note": "Website slow and crashes during sale.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-49"
+  },
+  {
+    "key": "2-2",
+    "id": 51,
+    "date": "September 25, 2024",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "oils",
+        "v": 1
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "very easy",
+        "v": 1
+      }
+    ],
+    "note": "Praises oils and reports straightforward cancellation.",
+    "company": "Young Living",
+    "url": "https://www.trustpilot.com/review/youngliving.com?page=2",
+    "ref": "TP-2-2-51"
+  },
+  {
+    "key": "3-1",
+    "id": 29,
+    "date": "November 13, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Packaging & sustainability",
+        "phrase": "giant box",
+        "v": -1
+      }
+    ],
+    "note": "Excess packaging and insulting note.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-29"
+  },
+  {
+    "key": "3-1",
+    "id": 32,
+    "date": "October 10, 2026",
+    "stars": 4,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "skip a month",
+        "v": 1
+      },
+      {
+        "theme": "Delivery",
+        "phrase": "extra days",
+        "v": -1
+      }
+    ],
+    "note": "Flexible auto-ship and intact goods; delivery slightly late.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-32"
+  },
+  {
+    "key": "3-1",
+    "id": 34,
+    "date": "October 9, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "unprofessional",
+        "v": -1
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "canceled",
+        "v": 0
+      }
+    ],
+    "note": "Insulting package note prompted cancellation.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-34"
+  },
+  {
+    "key": "3-1",
+    "id": 35,
+    "date": "September 10, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Packaging & sustainability",
+        "phrase": "eco-friendly",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "no avail",
+        "v": -1
+      }
+    ],
+    "note": "Environmentally motivated customer objects to carrier choice; appeal unsuccessful.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-35"
+  },
+  {
+    "key": "3-1",
+    "id": 38,
+    "date": "August 7, 2026",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Rewards",
+        "phrase": "points",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "prices are high",
+        "v": -1
+      },
+      {
+        "theme": "Delivery",
+        "phrase": "delivery",
+        "v": 1
+      }
+    ],
+    "note": "Membership rewards weakened; high prices; delivery speed praised.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-38"
+  },
+  {
+    "key": "3-1",
+    "id": 41,
+    "date": "August 15, 2026",
+    "stars": 3,
+    "aspects": [
+      {
+        "theme": "Website usability",
+        "phrase": "website",
+        "v": 1
+      },
+      {
+        "theme": "Delivery",
+        "phrase": "service",
+        "v": -1
+      }
+    ],
+    "note": "Site useful but courier unsatisfactory.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-41"
+  },
+  {
+    "key": "3-1",
+    "id": 43,
+    "date": "July 29, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "number",
+        "v": -1
+      }
+    ],
+    "note": "Missing contact information.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-43"
+  },
+  {
+    "key": "3-1",
+    "id": 46,
+    "date": "July 9, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Packaging & sustainability",
+        "phrase": "sustainability",
+        "v": -1
+      },
+      {
+        "theme": "Transparency",
+        "phrase": "disclose",
+        "v": -1
+      }
+    ],
+    "note": "Carrier change conflicts with environmental identity and was not disclosed.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-46"
+  },
+  {
+    "key": "3-1",
+    "id": 49,
+    "date": "June 19, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Packaging & sustainability",
+        "phrase": "bottle",
+        "v": 0
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "cancelled",
+        "v": 0
+      }
+    ],
+    "note": "Likes refill materials but dislikes carrier change; cancels.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-49"
+  },
+  {
+    "key": "3-1",
+    "id": 52,
+    "date": "June 4, 2026",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Price & value",
+        "phrase": "savings",
+        "v": -1
+      }
+    ],
+    "note": "Carrier choice removes rationale for buying directly at premium.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co",
+    "ref": "TP-3-1-52"
+  },
+  {
+    "key": "3-2",
+    "id": 30,
+    "date": "August 22, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "subscribe",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "supervisor",
+        "v": -1
+      }
+    ],
+    "note": "Cart resets without subscription; unable to reach supervisor.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-30"
+  },
+  {
+    "key": "3-2",
+    "id": 33,
+    "date": "May 23, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "never arrived",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "support",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "products",
+        "v": 1
+      }
+    ],
+    "note": "Detergent shipment took a month; assistance poor; likes products.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-33"
+  },
+  {
+    "key": "3-2",
+    "id": 35,
+    "date": "July 14, 2025",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Rewards",
+        "phrase": "rewards",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "prompt",
+        "v": 1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "credit",
+        "v": 1
+      }
+    ],
+    "note": "Praises rewards, assistance and credits.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-35"
+  },
+  {
+    "key": "3-2",
+    "id": 37,
+    "date": "July 8, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Returns & refunds",
+        "phrase": "return",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "response",
+        "v": -1
+      }
+    ],
+    "note": "Return inquiry unanswered.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-37"
+  },
+  {
+    "key": "3-2",
+    "id": 40,
+    "date": "June 21, 2025",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "away",
+        "v": 1
+      },
+      {
+        "theme": "Product selection",
+        "phrase": "selection",
+        "v": 1
+      },
+      {
+        "theme": "Packaging & sustainability",
+        "phrase": "neutral",
+        "v": 1
+      }
+    ],
+    "note": "Fast help, broad choice and lower-impact shipping praised.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-40"
+  },
+  {
+    "key": "3-2",
+    "id": 48,
+    "date": "June 14, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "orders",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "order",
+        "v": -1
+      }
+    ],
+    "note": "Unexpected shipment despite attempts to stop; minimum spend inconvenient.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-48"
+  },
+  {
+    "key": "3-2",
+    "id": 51,
+    "date": "May 22, 2025",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "products",
+        "v": 1
+      },
+      {
+        "theme": "Website usability",
+        "phrase": "tricky",
+        "v": -1
+      },
+      {
+        "theme": "Delivery",
+        "phrase": "arrived",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "refund",
+        "v": -1
+      }
+    ],
+    "note": "Praises products but cart confusing, shipments missing and refund requested.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-51"
+  },
+  {
+    "key": "3-2",
+    "id": 53,
+    "date": "June 2, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "order",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "refunds",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "downhill",
+        "v": -1
+      }
+    ],
+    "note": "Missing shipment and promised reimbursements not received; service declined.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-53"
+  },
+  {
+    "key": "3-2",
+    "id": 56,
+    "date": "June 1, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "up",
+        "v": -1
+      }
+    ],
+    "note": "Unexpected membership charge years after purchase.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-56"
+  },
+  {
+    "key": "3-2",
+    "id": 73,
+    "date": "February 17, 2025",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Product selection",
+        "phrase": "discontinued",
+        "v": -1
+      }
+    ],
+    "note": "Favourite items discontinued.",
+    "company": "Grove Collaborative",
+    "url": "https://www.trustpilot.com/review/grove.co?page=2",
+    "ref": "TP-3-2-73"
+  },
+  {
+    "key": "4-1",
+    "id": 30,
+    "date": "November 19, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "disintegrated",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "premium price",
+        "v": -1
+      }
+    ],
+    "note": "Diaper broke apart; price felt excessive.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-30"
+  },
+  {
+    "key": "4-1",
+    "id": 31,
+    "date": "July 8, 2026",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "flawed",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "feedback",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "wasted",
+        "v": -1
+      }
+    ],
+    "note": "Faulty diaper fastening; feedback response inadequate; money wasted.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-31"
+  },
+  {
+    "key": "4-1",
+    "id": 37,
+    "date": "February 4, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "received",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "care",
+        "v": -1
+      }
+    ],
+    "note": "Order not received; support treated delivery as final.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-37"
+  },
+  {
+    "key": "4-1",
+    "id": 39,
+    "date": "November 25, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Subscription control",
+        "phrase": "subscriptions",
+        "v": -1
+      },
+      {
+        "theme": "Website usability",
+        "phrase": "redirected",
+        "v": -1
+      }
+    ],
+    "note": "Cannot end subscription or update payment on site.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-39"
+  },
+  {
+    "key": "4-1",
+    "id": 40,
+    "date": "July 28, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "quality",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "service",
+        "v": -1
+      }
+    ],
+    "note": "Perceived poor quality and absent problem resolution.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-40"
+  },
+  {
+    "key": "4-1",
+    "id": 43,
+    "date": "June 5, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "weeks",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "response",
+        "v": -1
+      },
+      {
+        "theme": "Product selection",
+        "phrase": "stock",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "defective",
+        "v": -1
+      }
+    ],
+    "note": "Late, incomplete shipment; defective clothing and slow response.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-43"
+  },
+  {
+    "key": "4-1",
+    "id": 50,
+    "date": "June 9, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "address",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "help",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "refund",
+        "v": -1
+      }
+    ],
+    "note": "Shipment to previous address; no helpful reroute or refund.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-50"
+  },
+  {
+    "key": "4-1",
+    "id": 57,
+    "date": "December 6, 2024",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "helpful",
+        "v": -1
+      },
+      {
+        "theme": "Product performance",
+        "phrase": "like",
+        "v": 1
+      }
+    ],
+    "note": "Likes items purchased at Target but assistance poor.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-57"
+  },
+  {
+    "key": "4-1",
+    "id": 60,
+    "date": "January 8, 2025",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "leaked",
+        "v": -1
+      },
+      {
+        "theme": "Ingredient confidence",
+        "phrase": "chemicals",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "refund",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "hundreds",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "done",
+        "v": -1
+      }
+    ],
+    "note": "Leaking diapers, chemical smell, expensive unused subscription and poor resolution.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com",
+    "ref": "TP-4-1-60"
+  },
+  {
+    "key": "4-2",
+    "id": 30,
+    "date": "November 3, 2021",
+    "stars": 1,
+    "aspects": [
+      {
+        "theme": "Website usability",
+        "phrase": "checkout",
+        "v": -1
+      },
+      {
+        "theme": "Transparency",
+        "phrase": "NOT mentioned",
+        "v": -1
+      }
+    ],
+    "note": "Gift card could not buy baby clothing; restriction unclear.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com?page=2",
+    "ref": "TP-4-2-30"
+  },
+  {
+    "key": "4-2",
+    "id": 33,
+    "date": "October 3, 2021",
+    "stars": 4,
+    "aspects": [
+      {
+        "theme": "Customer support",
+        "phrase": "communication",
+        "v": -1
+      }
+    ],
+    "note": "Communication could improve.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com?page=2",
+    "ref": "TP-4-2-33"
+  },
+  {
+    "key": "4-2",
+    "id": 36,
+    "date": "August 24, 2021",
+    "stars": 2,
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "never arrived",
+        "v": -1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "on my own",
+        "v": -1
+      },
+      {
+        "theme": "Returns & refunds",
+        "phrase": "money back",
+        "v": -1
+      }
+    ],
+    "note": "Missing package; support redirected complaint and no reimbursement.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com?page=2",
+    "ref": "TP-4-2-36"
+  },
+  {
+    "key": "4-2",
+    "id": 38,
+    "date": "May 18, 2020",
+    "stars": 4,
+    "aspects": [
+      {
+        "theme": "Product performance",
+        "phrase": "great product",
+        "v": 1
+      },
+      {
+        "theme": "Delivery",
+        "phrase": "slow to ship",
+        "v": -1
+      }
+    ],
+    "note": "Product praised, dispatch slow.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com?page=2",
+    "ref": "TP-4-2-38"
+  },
+  {
+    "key": "4-2",
+    "id": 41,
+    "date": "November 5, 2019",
+    "stars": 5,
+    "aspects": [
+      {
+        "theme": "Returns & refunds",
+        "phrase": "return",
+        "v": 1
+      },
+      {
+        "theme": "Customer support",
+        "phrase": "prompt and helpful",
+        "v": 1
+      },
+      {
+        "theme": "Subscription control",
+        "phrase": "subscription",
+        "v": 0
+      }
+    ],
+    "note": "Helpful support for diaper-size return; monthly subscription mentioned.",
+    "company": "The Honest Company",
+    "url": "https://www.trustpilot.com/review/honest.com?page=2",
+    "ref": "TP-4-2-41"
+  },
+  {
+    "key": "BBB",
+    "ref": "BBB-AMW-2024-08-25",
+    "company": "Amway",
+    "date": "August 25, 2024",
+    "stars": null,
+    "url": "https://www.bbb.org/us/mi/ada/profile/multilevel-sales/amway-0372-17004933/complaints",
+    "note": "Longtime customer/business owner reports costly shipping policy and repeated wrong-address deliveries; business responded to complaint.",
+    "aspects": [
+      {
+        "theme": "Delivery",
+        "phrase": "wrong address",
+        "v": -1
+      },
+      {
+        "theme": "Price & value",
+        "phrase": "significant burden",
+        "v": -1
+      }
+    ]
+  }
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=s=>{try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
+const colors=['#087e88','#c35d31','#6c4bad','#2873a9','#b18617','#994d85'];
+let data=BUILTIN, custom=false, report='',chart='',last=null;
+function fmt(s){return s===null?'N/A':s.toFixed(2)}
+function sentiment(v){return v===1?'Positive':v===-1?'Negative':'Neutral/mixed'}
+function init(){let names=[...new Set(data.map(r=>r.company))], old=$('focal').value;$('focal').innerHTML=names.map(n=>'<option>'+esc(n)+'</option>').join('');if(names.includes(old))$('focal').value=old;choices();hideResults()}
+function choices(){let names=[...new Set(data.map(r=>r.company))].filter(n=>n!==$('focal').value);$('choices').innerHTML=names.map((n,i)=>'<label><input type="checkbox" value="'+esc(n)+'" '+(i<4?'checked':'')+'> '+esc(n)+' ('+data.filter(r=>r.company===n).length+')</label>').join('');$('status').textContent=(custom?'User-supplied observations (not independently checked)':'Research snapshot • 83 Trustpilot reviews + 1 supplementary BBB customer complaint')+' • '+data.length+' review/complaint records. Select four or five competitors where available; the included set is Melaleuca plus four alternatives.'}
+function hideResults(){['out','evidenceSection','reportSection'].forEach(id=>$(id).hidden=true);last=null;report='';chart=''}
+function analyze(rows,cs){
+  let all=new Map();
+  for(const r of rows)for(const a of r.aspects){
+    let key=a.theme.trim().toLowerCase();if(!key||!cs.includes(r.company))continue;
+    if(!all.has(key))all.set(key,{name:a.theme.trim(),votes:new Map()});
+    let obj=all.get(key), k=r.company+'\u0000'+r.ref;
+    if(!obj.votes.has(k))obj.votes.set(k,{r,obs:[]});
+    obj.votes.get(k).obs.push(a);
+  }
+  let attrs=[...all.values()].map(a=>{
+    let votes=[...a.votes.values()].map(o=>({...o,v:Math.sign(o.obs.reduce((s,x)=>s+x.v,0))}));
+    let matrix=cs.map(c=>{let v=votes.filter(o=>o.r.company===c);let p=v.filter(o=>o.v===1).length,n=v.filter(o=>o.v===-1).length,u=v.length-p-n,t=v.length;return {p,n,u,t,s:t?3+2*(p-n)/t:null}});
+    return {name:a.name,votes,matrix,count:votes.length,coverage:matrix.filter(x=>x.t>0).length};
+  }).filter(a=>a.count>=3&&a.coverage>=2).sort((a,b)=>b.count-a.count||b.coverage-a.coverage||a.name.localeCompare(b.name));
+  let parity=attrs.filter(a=>a.matrix.every(m=>m.t>=2)&&Math.max(...a.matrix.map(m=>m.s))-Math.min(...a.matrix.map(m=>m.s))<=1+1e-9);
+  let gaps=attrs.filter(a=>a.matrix.every(m=>m.t>=3&&m.s<3)).sort((a,b)=>a.matrix.reduce((s,m)=>s+m.s,0)-b.matrix.reduce((s,m)=>s+m.s,0));
+  return {attrs,parity,gaps};
+}
+const methodology='Attribute extraction: Human-assisted thematic coding of real customer language, not a predefined scorecard. Short source-language cues were collected from reviews; related cues were assigned common labels (e.g., high cost, lower-priced alternatives and unused purchases → Price & value). The tool groups observations dynamically, selects themes with at least 3 distinct reviews across at least 2 selected companies, and ranks by total mentions. No category is displayed unless supported by input evidence.\nScoring: Each distinct review contributes at most one vote per attribute. Analyst coding uses the meaning in context: +1 positive, -1 negative, 0 mixed/neutral. If multiple observations exist in one review, use the sign of their sum. Score = 3 + 2 × (P − N)/(P + N + U), where P/N/U are the review counts. No mention = N/A. Dates are reported experience dates where available, not necessarily publication dates.\nScreening: Similar/commoditized performance means every company has at least 2 mentions and the maximum–minimum score gap is at most 1 point on the 1–5 scale. This is a provisional parity signal, not proof of a commodity market. A candidate industry gap requires at least 3 mentions per company and every score below 3. The 2- and 3-review thresholds and 1-point band are transparent analyst choices. A dimension may meet both definitions. Sparse score cells (n<3) are marked.\nSampling: Nonrandom, purposive English-language public review excerpts, mainly from the first two available Trustpilot results pages, plus one separately labeled BBB complaint as supplemental Amway delivery/value evidence. Reviews not clearly about the relevant business or purely recruitment/employee matters were excluded; some customer-distributor perspectives remain. Dates differ by firm and some reviews are older. Snapshot accessed December 5, 2026; source pages can change. Short cues only; accompanying context is analyst paraphrase, not quotation.';
+const limits='Limitations: The sample is small, uneven, international and self-selected; negative experiences may be overrepresented, and product mixes differ. Analyst thematic grouping and sentiment are judgments, not independently double-coded. This is a fixed evidence snapshot, not live web scraping; custom evidence is not verified. The BBB complaint is not a representative sample. A low score reflects expressed dissatisfaction in sampled mentions, not actual quality, market-share, willingness to pay, or proof that a new offering will be profitable.';
+function makeChart(attrs,cs){
+ const W=Math.max(1000,attrs.length*120+120),H=455,left=95,right=95,top=78,bottom=344;
+ const x=i=>left+(W-left-right)*i/Math.max(1,attrs.length-1),y=s=>bottom-(s-1)*(bottom-top)/4;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Strategy canvas showing company sentiment scores by extracted attribute"><rect width="100%" height="100%" fill="white"/><text x="30" y="27" fill="#183047" font-family="Arial" font-size="22" font-weight="bold">Strategy Canvas • customer sentiment</text><text x="30" y="49" fill="#526577" font-size="12" font-family="Arial">1 negative · 3 neutral · 5 positive | dashed = fewer than three mentions; missing = no observation</text>';
+ for(let t=1;t<=5;t++)s+='<path d="M'+left+' '+y(t)+' H'+(W-right)+'" stroke="'+(t===3?'#aab9c1':'#e2e8ed')+'" stroke-dasharray="'+(t===3?'5 5':'0')+'"/><text x="45" y="'+(y(t)+4)+'" font-family="Arial" font-size="13" fill="#526577">'+t+'</text>';
+ attrs.forEach((a,i)=>{let lines=[],line='';for(let word of a.name.split(' ')){if(line&&line.length+word.length+1>14){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);s+='<text x="'+x(i)+'" y="'+(bottom+20)+'" text-anchor="middle" font-family="Arial" font-size="13" fill="#183047">'+lines.map((t,j)=>'<tspan x="'+x(i)+'" dy="'+(j?15:0)+'">'+esc(t)+'</tspan>').join('')+'</text>'});
+ cs.forEach((c,j)=>{let col=colors[j%colors.length];attrs.forEach((a,i)=>{let v=a.matrix[j];if(v.s===null)return;let prev=i?attrs[i-1].matrix[j]:null;if(prev&&prev.s!==null)s+='<path d="M'+x(i-1)+' '+y(prev.s)+' L'+x(i)+' '+y(v.s)+'" stroke="'+col+'" stroke-width="'+(j===0?3.5:2.2)+'" fill="none" '+(v.t<3||prev.t<3?'stroke-dasharray="5 5"':'')+'/>';s+='<circle cx="'+x(i)+'" cy="'+y(v.s)+'" r="'+(j===0?5:4)+'" fill="'+(v.t<3?'white':col)+'" stroke="'+col+'" stroke-width="2"><title>'+esc(c+' • '+a.name+' '+fmt(v.s)+' (n='+v.t+')')+'</title></circle>'});let lx=30+j*(W-60)/cs.length;s+='<line x1="'+lx+'" y1="430" x2="'+(lx+22)+'" y2="430" stroke="'+col+'" stroke-width="4"/><text x="'+(lx+28)+'" y="435" font-size="12" font-family="Arial" fill="#183047">'+esc(c)+'</text>'});
+ return s+'</svg>';
+}
+function run(){
+ let cs=[$('focal').value,...Array.from($('choices').querySelectorAll('input:checked'),e=>e.value)].filter(Boolean);
+ if(cs.length<4||cs.length>6){$('status').textContent='Select 3–5 competitors (4–6 companies total). The built-in dataset includes four competitors.';hideResults();return}
+ let rows=data.filter(r=>cs.includes(r.company));let {attrs,parity,gaps}=analyze(rows,cs);
+ if(attrs.length<7){$('status').textContent='Only '+attrs.length+' recurring cross-company attributes are supported; add more evidence before submitting. The available results are shown below.';}
+ let count=rows.length, focal=cs[0];
+ let gap=gaps[0];let similar=parity.find(a=>a!==gap)||parity[0];
+ const description=a=>a?a.name+' — '+cs.map((c,j)=>c+' '+fmt(a.matrix[j].s)+' (n='+a.matrix[j].t+')').join('; '):'None meets the evidence threshold';
+ const recommendation=gap?('Test a differentiated '+gap.name.toLowerCase()+' experience for '+focal+'. '+(gap.name==='Price & value'?'Pilot transparent unit pricing and optional replenishment; explain total delivered cost and compare cost per use. Measure conversion, retention and contribution margin before rollout.':'Use interviews and a limited pilot to identify the underlying friction; measure demand, repeat purchase and margin before investing.')):'Collect more representative attribute-specific feedback before making a differentiation investment.';
+ const sensitivity=!custom&&rows.some(r=>r.key==='BBB')?(()=>{let t=analyze(rows.filter(r=>r.key!=='BBB'),cs);return 'Trustpilot-only check: gap(s) '+(t.gaps.map(a=>a.name).join(', ')||'none')+'; similarity signal(s) '+(t.parity.map(a=>a.name).join(', ')||'none')+'. The Amway delivery comparison is thin and depends on the supplemental complaint.'})():'No supplementary-source sensitivity check applies to the selected data.';
+ last={attrs,cs,rows};
+ $('kpis').innerHTML=[['Evidence records',count],['Extracted attributes',attrs.length],['Gap candidates',gaps.length],['Parity signals',parity.length]].map(([label,val])=>'<div class="kpi"><span class="muted">'+label+'</span><strong>'+val+'</strong></div>').join('');
+ $('summary').innerHTML='<div class="callout"><span class="pill">Executive summary</span><h3>Strategic opening: '+esc(gap?.name||'Not established')+'</h3><p><strong>Shared weakness:</strong> '+esc(description(gap))+'</p><p><strong>Similar performance / commoditization signal:</strong> '+esc(description(similar))+'</p><p><strong>Recommendation:</strong> '+esc(recommendation)+'</p><p><small>'+esc(sensitivity)+'</small></p></div>';
+ chart=makeChart(attrs,cs);$('chart').innerHTML=chart;$('legend').innerHTML=cs.map((c,j)=>'<span style="--c:'+colors[j%colors.length]+'">'+esc(c)+'</span>').join('');
+ $('scores').innerHTML='<table><thead><tr><th>Extracted attribute<br><small>Total mentions / coverage</small></th>'+cs.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+attrs.map(a=>'<tr><td><strong>'+esc(a.name)+'</strong><small>'+a.count+' mentions · '+a.coverage+'/'+cs.length+' companies</small></td>'+a.matrix.map(m=>'<td><strong>'+fmt(m.s)+(m.t>0&&m.t<3?'*':'')+'</strong><small>'+ (m.t?'n='+m.t+' P'+m.p+' / N'+m.n+' / U'+m.u:'No mention')+'</small></td>').join('')+'</tr>').join('')+'</tbody></table><p><small>* Thin evidence (fewer than three reviews). P=positive, N=negative, U=neutral/mixed.</small></p>';
+ $('method').innerHTML='<p>'+esc(methodology).replaceAll('\n','</p><p>')+'</p><p>'+esc(limits)+'</p>';
+ $('filter').innerHTML='<option value="">All attributes</option>'+attrs.map(a=>'<option>'+esc(a.name)+'</option>').join('');renderEvidence();
+ let lines=['BLUE OCEAN ATTRIBUTE EXTRACTOR','EXECUTIVE SUMMARY','Company: '+focal+' | Competitors: '+cs.slice(1).join(', '),'Evidence: '+count+' review/complaint records, '+attrs.length+' extracted attributes. '+(custom?'User-supplied evidence.':'Curated public customer review snapshot.'),'Gap: '+description(gap),'Similar performance / commoditization signal: '+description(similar),'Strategic recommendation: '+recommendation,'','SCORE TABLE (1–5, higher = more favorable sentiment)','Attribute | '+cs.join(' | '),...attrs.map(a=>a.name+' ('+a.count+' mentions; '+a.coverage+'/'+cs.length+' firms) | '+a.matrix.map(m=>fmt(m.s)+(m.t?' [n='+m.t+' P'+m.p+'/N'+m.n+'/U'+m.u+']':'')).join(' | ')),'','SCORING AND EXTRACTION METHOD',methodology,'','SENSITIVITY AND LIMITATIONS',sensitivity,limits,'','STRATEGY CANVAS','Insert the separately downloaded Strategy Canvas PNG or SVG after the score table. Chart uses the exact scores above.','','EVIDENCE EXAMPLES — counts above reflect every coded review; below are up to three representative company-distinct observations per attribute. The complete evidence table and downloadable CSV are available in the tool.'];
+ for(let a of attrs){lines.push('\n'+a.name.toUpperCase()+' ('+a.count+' distinct reviews across '+a.coverage+' companies)');let examples=cs.map(c=>a.votes.find(o=>o.r.company===c)).filter(Boolean);if(examples.length<3)examples.push(...a.votes.filter(o=>!examples.includes(o)).slice(0,3-examples.length));for(let o of examples.slice(0,3))lines.push(o.r.company+' | '+o.r.ref+' | '+(o.r.date||'Date unavailable')+' | '+sentiment(o.v)+' | Cue: '+o.obs.map(q=>'“'+q.phrase+'”').join(', ')+' | Context: '+o.r.note+' | '+o.r.url);}
+ report=lines.join('\n');$('report').textContent=report;$('copyStatus').textContent='';['out','evidenceSection','reportSection'].forEach(id=>$(id).hidden=false);
+}
+function renderEvidence(){if(!last)return;let f=$('filter').value;let list=last.attrs.filter(a=>!f||f===a.name);$('evidence').innerHTML='<table><thead><tr><th>Attribute</th><th>Company / review</th><th>Customer cue and context</th><th>Sentiment</th><th>Source</th></tr></thead><tbody>'+list.flatMap(a=>a.votes.map(o=>'<tr><td>'+esc(a.name)+'</td><td>'+esc(o.r.company)+'<small>'+esc(o.r.date)+' · '+esc(o.r.ref)+'</small></td><td><strong>'+esc(o.obs.map(q=>'“'+q.phrase+'”').join(', '))+'</strong><br><small style="white-space:normal">'+esc(o.r.note)+'</small></td><td>'+esc(sentiment(o.v))+'</td><td>'+(safeUrl(o.r.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(o.r.url))+'">'+(o.r.key==='BBB'?'BBB complaint':'Review source')+'</a>':'Not provided')+'</td></tr>')).join('')+'</tbody></table>';}
+function download(content,type,name){let url=URL.createObjectURL(new Blob([content],{type}));let a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function rowsText(){return data.flatMap(r=>r.aspects.map(a=>[r.company,r.ref,r.date,a.theme,a.phrase,a.v,r.note,r.url].join(' | '))).join('\n')}
+$('focal').onchange=()=>{choices();hideResults()};$('choices').onchange=hideResults;$('run').onclick=run;$('filter').onchange=renderEvidence;
+$('viewData').onclick=()=>$('data').value=rowsText();
+$('restore').onclick=()=>{data=BUILTIN;custom=false;$('data').value='';$('importStatus').textContent='Included evidence restored.';init()};
+$('apply').onclick=()=>{let map=new Map(), errors=[];let ls=$('data').value.trim().split(/\r?\n/);ls.forEach((l,i)=>{if(!l.trim())return;let p=l.split('|').map(x=>x.trim());let [company,ref,date,theme,phrase,v,note,url]=p;if(p.length!==8||!company||!ref||!theme||!phrase||!['1','+1','0','-1'].includes(v)||!note||!safeUrl(url)){errors.push(i+1);return}let key=company+'\0'+ref;if(!map.has(key))map.set(key,{company,ref,date,note,url,aspects:[]});map.get(key).aspects.push({theme,phrase,v:Number(v)})});if(errors.length||!map.size){$('importStatus').textContent='No change made. Check invalid lines: '+(errors.join(', ')||'no evidence provided');return}data=[...map.values()];custom=true;$('importStatus').textContent=data.length+' distinct review IDs imported.';init()};
+$('csv').onclick=()=>{let q=x=>'"'+String(x??'').replaceAll('"','""')+'"';let rows=[['Company','Review ID','Experience date','Attribute','Customer cue','Sentiment','Analyst context','Source'],...data.flatMap(r=>r.aspects.map(a=>[r.company,r.ref,r.date,a.theme,a.phrase,a.v,r.note,r.url]))];download(rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv','blue-ocean-evidence.csv')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('copyStatus').textContent='Report copied.'}catch{let t=document.createElement('textarea');t.value=report;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();$('copyStatus').textContent=ok?'Report copied.':'Select the report text and copy manually.'}};
+$('download').onclick=()=>download(chart,'image/svg+xml','strategy-canvas.svg');$('saveReport').onclick=()=>download(report,'text/plain','blue-ocean-report.txt');
+$('png').onclick=()=>{let svg=$('chart').querySelector('svg');if(!svg)return;let u=URL.createObjectURL(new Blob([chart],{type:'image/svg+xml'})),img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(b){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='strategy-canvas.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}});URL.revokeObjectURL(u)};img.onerror=()=>{URL.revokeObjectURL(u);alert('PNG conversion failed. Use SVG instead.')};img.src=u};
+init();run();
+</script></body></html>
