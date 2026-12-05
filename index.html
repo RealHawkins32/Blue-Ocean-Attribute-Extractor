@@ -2033,6 +2033,60 @@ function makeChart(attrs,cs){
  cs.forEach((c,j)=>{let col=colors[j%colors.length];attrs.forEach((a,i)=>{let v=a.matrix[j];if(v.s===null)return;let prev=i?attrs[i-1].matrix[j]:null;if(prev&&prev.s!==null)s+='<path d="M'+x(i-1)+' '+y(prev.s)+' L'+x(i)+' '+y(v.s)+'" stroke="'+col+'" stroke-width="'+(j===0?3.5:2.2)+'" fill="none" '+(v.t<3||prev.t<3?'stroke-dasharray="5 5"':'')+'/>';s+='<circle cx="'+x(i)+'" cy="'+y(v.s)+'" r="'+(j===0?5:4)+'" fill="'+(v.t<3?'white':col)+'" stroke="'+col+'" stroke-width="2"><title>'+esc(c+' • '+a.name+' '+fmt(v.s)+' (n='+v.t+')')+'</title></circle>'});let lx=30+j*(W-60)/cs.length;s+='<line x1="'+lx+'" y1="430" x2="'+(lx+22)+'" y2="430" stroke="'+col+'" stroke-width="4"/><text x="'+(lx+28)+'" y="435" font-size="12" font-family="Arial" fill="#183047">'+esc(c)+'</text>'});
  return s+'</svg>';
 }
+function strategicNarrative({attrs,cs,rows,gap,similar,recommendation,sensitivity}){
+  const focal=cs[0], competitors=cs.slice(1), n=rows.length;
+  const label=a=>a.name.toLowerCase().replaceAll(' & ',' and ');
+  const list=xs=>xs.length<2?(xs[0]||''):xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1];
+  const reliable=attrs.filter(a=>a.matrix[0].t>=3);
+  const strengths=reliable.filter(a=>a.matrix[0].s>3).sort((a,b)=>b.matrix[0].s-a.matrix[0].s||b.matrix[0].t-a.matrix[0].t);
+  const weaknesses=reliable.filter(a=>a.matrix[0].s<3).sort((a,b)=>a.matrix[0].s-b.matrix[0].s||b.matrix[0].t-a.matrix[0].t);
+  let summary='This analysis examines '+n+' customer review and complaint records for '+focal+' and '+competitors.length+' competing companies: '+list(competitors)+'. It identifies '+attrs.length+' recurring customer attributes and compares expressed sentiment on a scale of 1 to 5, where 3 represents neutral or mixed feedback.';
+  if(strengths.length)summary+=' '+focal+' shows its strongest supported positive sentiment in '+label(strengths[0])+' ('+fmt(strengths[0].matrix[0].s)+'/5).';
+  if(weaknesses.length){const w=weaknesses[0],ties=weaknesses.filter(a=>a.matrix[0].s===w.matrix[0].s);summary+=' Its lowest supported score is '+fmt(w.matrix[0].s)+'/5, '+(ties.length>1?'shared by '+list(ties.map(label)):'for '+label(w))+', suggesting customer experience issues worth investigating.';}
+  if(gap)summary+=' The strongest screened market-wide opportunity is '+label(gap)+', where every selected company scores below neutral.';
+  else summary+=' No attribute satisfies the current minimum-evidence and below-neutral criteria for a market-wide gap.';
+  summary+=' The findings describe the sampled reviews, not the industry as a whole.';
+
+  function compare(a){
+    const m=a.matrix[0], peers=a.matrix.slice(1).map((v,i)=>({v,c:competitors[i]})).filter(x=>x.v.t>=3);
+    const base=focal+' scored '+fmt(m.s)+'/5 on '+label(a)+' based on '+m.t+' distinct reviews.';
+    if(!peers.length)return base+' The other companies have insufficient comparable evidence for a reliable relative ranking.';
+    const higher=peers.filter(x=>x.v.s>m.s+1e-9),lower=peers.filter(x=>x.v.s<m.s-1e-9),equal=peers.filter(x=>Math.abs(x.v.s-m.s)<=1e-9);
+    const clauses=[];
+    if(lower.length)clauses.push('higher than '+list(lower.map(x=>x.c+' ('+fmt(x.v.s)+')')));
+    if(higher.length)clauses.push('lower than '+list(higher.map(x=>x.c+' ('+fmt(x.v.s)+')')));
+    if(equal.length)clauses.push('equal to '+list(equal.map(x=>x.c+' ('+fmt(x.v.s)+')')));
+    let text=base+' Its score is '+clauses.join('; ')+ ' among competitors with at least three mentions.';
+    const sparse=competitors.filter((c,i)=>a.matrix[i+1].t>0&&a.matrix[i+1].t<3);
+    if(sparse.length)text+=' '+list(sparse)+' '+(sparse.length===1?'has':'have')+' fewer than three mentions, so '+(sparse.length===1?'its score is':'their scores are')+' not used in that comparison.';
+    return text;
+  }
+  let competitive=[];
+  if(strengths.length)competitive.push(compare(strengths[0])+' This is a potential strength to preserve while improving weaker aspects of the customer experience.');
+  else competitive.push('No attribute has both a positive focal-company score and at least three focal-company mentions. The analysis therefore does not establish a supported positive strength.');
+  if(weaknesses.length){
+    let a=weaknesses[0],other=weaknesses.slice(1).sort((x,y)=>y.matrix[0].t-x.matrix[0].t||x.matrix[0].s-y.matrix[0].s)[0];competitive.push(compare(a)+' '+(other?'Another concern is '+label(other)+', scoring '+fmt(other.matrix[0].s)+'/5 across '+other.matrix[0].t+' mentions. ':'')+'These results identify reported pain points, not proven causes of lost sales.');
+  }else competitive.push('No attribute meets the three-mention minimum and scores below neutral for the focal company. That does not establish that customer problems are absent.');
+
+  let market=[];
+  if(gap){
+    const scores=gap.matrix.map(m=>m.s), min=Math.min(...scores),max=Math.max(...scores);
+    const total=gap.matrix.reduce((s,m)=>s+m.t,0);
+    market.push('The best-supported candidate gap is '+label(gap)+'. All '+cs.length+' companies score below 3, with scores '+(Math.abs(max-min)<1e-9?'of '+fmt(min):'ranging from '+fmt(min)+' to '+fmt(max))+' across '+total+' attribute mentions; every company contributes at least three. This indicates dissatisfaction with the current offerings and a possible opportunity to create customer value, rather than proof of commercially viable unmet demand.');
+  }else market.push('No industry-wide gap meets the screening rule of at least three attribute mentions per company and a score below 3 for every company. The appropriate next step is to collect more comparable evidence rather than assume an unserved opportunity.');
+  if(similar){
+    const scores=similar.matrix.map(m=>m.s),min=Math.min(...scores),max=Math.max(...scores),spread=max-min;
+    const sparse=cs.filter((c,i)=>similar.matrix[i].t<3);
+    market.push('The '+label(similar)+' scores also show a similar-performance (potential commoditization) signal: the highest and lowest scores differ by '+fmt(spread)+' points, within the one-point threshold. '+(max<3?'Because all scores are below neutral, this is similarity in customer dissatisfaction rather than evidence that the attribute is already served well.':'This suggests limited differentiation in sampled sentiment, not necessarily that the offerings themselves are identical.')+(sparse.length?' The comparison is tentative because '+list(sparse)+' '+(sparse.length===1?'has':'have')+' only two mentions.':'')+' Similarity alone does not prove commoditization.');
+  }else market.push('No attribute meets the similar-performance threshold of two mentions per company and a score spread of no more than one point. The analysis therefore cannot establish a commoditization signal.');
+
+  let strategy=recommendation;
+  if(gap&&gap.name.toLowerCase()==='price & value')strategy=focal+' should test whether it can improve perceived value without simply lowering prices. A limited pilot could display clear unit prices and total delivered costs, communicate cost per use, and offer more flexible replenishment. Compare conversion, retention, and contribution margin with an unchanged customer group before expanding the pilot. '+(strengths.length?'Preserve '+label(strengths[0])+' where customers already report positive experiences.':'Protect product quality and unit economics while testing the offer.');
+  else if(gap)strategy+=' Start with a small test rather than assuming dissatisfied customers will switch. Compare the pilot with an unchanged group, and review the cost of delivering the improvement.';
+  strategy+=' Treat the recommendation as a hypothesis for testing, not as a final investment decision.';
+  return [{heading:'Executive summary',paragraphs:[summary]},{heading:'Competitive analysis',paragraphs:competitive},{heading:'Market gaps and similar performance',paragraphs:market},{heading:'Strategic recommendation',paragraphs:[strategy]},{heading:'Sensitivity check',paragraphs:[sensitivity]}];
+}
+
 function run(){
  let cs=[$('focal').value,...Array.from($('choices').querySelectorAll('input:checked'),e=>e.value)].filter(Boolean);
  if(cs.length<4||cs.length>6){$('status').textContent='Select 3–5 competitors (4–6 companies total). The built-in dataset includes four competitors.';hideResults();return}
@@ -2040,17 +2094,17 @@ function run(){
  if(attrs.length<7){$('status').textContent='Only '+attrs.length+' recurring cross-company attributes are supported; add more evidence before submitting. The available results are shown below.';}
  let count=rows.length, focal=cs[0];
  let gap=gaps[0];let similar=parity.find(a=>a!==gap)||parity[0];
- const description=a=>a?a.name+' — '+cs.map((c,j)=>c+' '+fmt(a.matrix[j].s)+' (n='+a.matrix[j].t+')').join('; '):'None meets the evidence threshold';
  const recommendation=gap?('Test a differentiated '+gap.name.toLowerCase()+' experience for '+focal+'. '+(gap.name==='Price & value'?'Pilot transparent unit pricing and optional replenishment; explain total delivered cost and compare cost per use. Measure conversion, retention and contribution margin before rollout.':'Use interviews and a limited pilot to identify the underlying friction; measure demand, repeat purchase and margin before investing.')):'Collect more representative attribute-specific feedback before making a differentiation investment.';
  const sensitivity=!custom&&rows.some(r=>r.key==='BBB')?(()=>{let t=analyze(rows.filter(r=>r.key!=='BBB'),cs);return 'Trustpilot-only check: gap(s) '+(t.gaps.map(a=>a.name).join(', ')||'none')+'; similarity signal(s) '+(t.parity.map(a=>a.name).join(', ')||'none')+'. The Amway delivery comparison is thin and depends on the supplemental complaint.'})():'No supplementary-source sensitivity check applies to the selected data.';
+ const narrative=strategicNarrative({attrs,cs,rows,gap,similar,recommendation,sensitivity});
  last={attrs,cs,rows};
  $('kpis').innerHTML=[['Evidence records',count],['Extracted attributes',attrs.length],['Gap candidates',gaps.length],['Parity signals',parity.length]].map(([label,val])=>'<div class="kpi"><span class="muted">'+label+'</span><strong>'+val+'</strong></div>').join('');
- $('summary').innerHTML='<div class="callout"><span class="pill">Executive summary</span><h3>Strategic opening: '+esc(gap?.name||'Not established')+'</h3><p><strong>Shared weakness:</strong> '+esc(description(gap))+'</p><p><strong>Similar performance / commoditization signal:</strong> '+esc(description(similar))+'</p><p><strong>Recommendation:</strong> '+esc(recommendation)+'</p><p><small>'+esc(sensitivity)+'</small></p></div>';
+ $('summary').innerHTML='<div class="callout"><span class="pill">Strategic analysis</span>'+narrative.map(section=>'<h3>'+esc(section.heading)+'</h3>'+section.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')).join('')+'</div>';
  chart=makeChart(attrs,cs);$('chart').innerHTML=chart;$('legend').innerHTML=cs.map((c,j)=>'<span style="--c:'+colors[j%colors.length]+'">'+esc(c)+'</span>').join('');
  $('scores').innerHTML='<table><thead><tr><th>Extracted attribute<br><small>Total mentions / coverage</small></th>'+cs.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+attrs.map(a=>'<tr><td><strong>'+esc(a.name)+'</strong><small>'+a.count+' mentions · '+a.coverage+'/'+cs.length+' companies</small></td>'+a.matrix.map(m=>'<td><strong>'+fmt(m.s)+(m.t>0&&m.t<3?'*':'')+'</strong><small>'+ (m.t?'n='+m.t+' P'+m.p+' / N'+m.n+' / U'+m.u:'No mention')+'</small></td>').join('')+'</tr>').join('')+'</tbody></table><p><small>* Thin evidence (fewer than three reviews). P=positive, N=negative, U=neutral/mixed.</small></p>';
  $('method').innerHTML='<p>'+esc(methodology).replaceAll('\n','</p><p>')+'</p><p>'+esc(limits)+'</p>';
  $('filter').innerHTML='<option value="">All attributes</option>'+attrs.map(a=>'<option>'+esc(a.name)+'</option>').join('');renderEvidence();
- let lines=['BLUE OCEAN ATTRIBUTE EXTRACTOR','EXECUTIVE SUMMARY','Company: '+focal+' | Competitors: '+cs.slice(1).join(', '),'Evidence: '+count+' review/complaint records, '+attrs.length+' extracted attributes. '+(custom?'User-supplied evidence.':'Curated public customer review snapshot.'),'Gap: '+description(gap),'Similar performance / commoditization signal: '+description(similar),'Strategic recommendation: '+recommendation,'','SCORE TABLE (1–5, higher = more favorable sentiment)','Attribute | '+cs.join(' | '),...attrs.map(a=>a.name+' ('+a.count+' mentions; '+a.coverage+'/'+cs.length+' firms) | '+a.matrix.map(m=>fmt(m.s)+(m.t?' [n='+m.t+' P'+m.p+'/N'+m.n+'/U'+m.u+']':'')).join(' | ')),'','SCORING AND EXTRACTION METHOD',methodology,'','SENSITIVITY AND LIMITATIONS',sensitivity,limits,'','STRATEGY CANVAS','Insert the separately downloaded Strategy Canvas PNG or SVG after the score table. Chart uses the exact scores above.','','EVIDENCE EXAMPLES — counts above reflect every coded review; below are up to three representative company-distinct observations per attribute. The complete evidence table and downloadable CSV are available in the tool.'];
+ let lines=['BLUE OCEAN ATTRIBUTE EXTRACTOR','Company: '+focal+' | Competitors: '+cs.slice(1).join(', '),'Evidence: '+count+' review/complaint records, '+attrs.length+' extracted attributes. '+(custom?'User-supplied evidence.':'Curated public customer review snapshot.'),'',...narrative.filter(section=>section.heading!=='Sensitivity check').flatMap(section=>[section.heading.toUpperCase(),...section.paragraphs,'']),'SCORE TABLE (1–5, higher = more favorable sentiment)','Attribute | '+cs.join(' | '),...attrs.map(a=>a.name+' ('+a.count+' mentions; '+a.coverage+'/'+cs.length+' firms) | '+a.matrix.map(m=>fmt(m.s)+(m.t?' [n='+m.t+' P'+m.p+'/N'+m.n+'/U'+m.u+']':'')).join(' | ')),'','SCORING AND EXTRACTION METHOD',methodology,'','SENSITIVITY AND LIMITATIONS',sensitivity,limits,'','STRATEGY CANVAS','Insert the separately downloaded Strategy Canvas PNG or SVG after the score table. Chart uses the exact scores above.','','EVIDENCE EXAMPLES — counts above reflect every coded review; below are up to three representative company-distinct observations per attribute. The complete evidence table and downloadable CSV are available in the tool.'];
  for(let a of attrs){lines.push('\n'+a.name.toUpperCase()+' ('+a.count+' distinct reviews across '+a.coverage+' companies)');let examples=cs.map(c=>a.votes.find(o=>o.r.company===c)).filter(Boolean);if(examples.length<3)examples.push(...a.votes.filter(o=>!examples.includes(o)).slice(0,3-examples.length));for(let o of examples.slice(0,3))lines.push(o.r.company+' | '+o.r.ref+' | '+(o.r.date||'Date unavailable')+' | '+sentiment(o.v)+' | Cue: '+o.obs.map(q=>'“'+q.phrase+'”').join(', ')+' | Context: '+o.r.note+' | '+o.r.url);}
  report=lines.join('\n');$('report').textContent=report;$('copyStatus').textContent='';['out','evidenceSection','reportSection'].forEach(id=>$(id).hidden=false);
 }
